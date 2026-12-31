@@ -1,0 +1,58 @@
+import java.util.Scanner;
+
+public class TicketReservation {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String[] seats = {"A1", "A2", "A3", "A4", "A5"};
+        boolean[] booked = new boolean[5];
+        int choice;
+        do {
+            System.out.println("\n--- TICKET RESERVATION ---");
+            System.out.println("1. Show Available Seats");
+            System.out.println("2. Book Ticket");
+            System.out.println("3. Cancel Ticket");
+            System.out.println("4. Exit");
+            System.out.print("Enter choice: ");
+            choice = sc.nextInt();
+
+            switch (choice) {
+                case 1:
+                    System.out.println("Available Seats:");
+                    for (int i = 0; i < seats.length; i++) {
+                        if (!booked[i])
+                            System.out.print(seats[i] + " ");
+                    }
+                    System.out.println();
+                    break;
+                case 2:
+                    System.out.print("Enter seat number (1-5): ");
+                    int s = sc.nextInt() - 1;
+                    if (s < 0 || s >= seats.length)
+                        System.out.println("Invalid seat number.");
+                    else if (booked[s])
+                        System.out.println("Seat already booked.");
+                    else {
+                        booked[s] = true;
+                        System.out.println("Ticket booked: " + seats[s]);
+                        System.out.println("Fare: Rs. 200");
+                    }
+                    break;
+                case 3:
+                    System.out.print("Enter seat number (1-5): ");
+                    int c = sc.nextInt() - 1;
+                    if (c >= 0 && c < seats.length && booked[c]) {
+                        booked[c] = false;
+                        System.out.println("Ticket cancelled.");
+                    } else
+                        System.out.println("Invalid or unbooked seat.");
+                    break;
+                case 4:
+                    System.out.println("Thank you!");
+                    break;
+                default:
+                    System.out.println("Invalid choice.");
+            }
+        } while (choice != 4);
+        sc.close();
+    }
+}
