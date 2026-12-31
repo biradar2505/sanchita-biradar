@@ -56,3 +56,31 @@ public class TicketReservation {
         sc.close();
     }
 }
+
+output
+
+1 Show Available seats
+2 book tickets
+3 exit
+4 Enter your choice : 1
+5 available seats :
+6 A1 A2 A3 A4 A5
+
+Enter choice :2
+Enter seat number (1-5):1
+Ticket booked :A1
+Fare:Rs.200
+
+Enter choice : 3
+Enter seat number (1-5):1
+Ticket cancelled
+Enter choice:4
+Thank you!
+
+
+
+
+
+
+
+
